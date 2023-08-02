@@ -62,7 +62,9 @@ var sendSecurityError = function (err, res, next) {
     err.statusCode = 403;
   }
 
-  if (err.headers) {
+  if (res.headersSent) {
+    console.warn('skipping security error. headers were sent, not setting', err.headers);
+  } else if (err.headers) {
     _.each(err.headers, function (header, name) {
       res.setHeader(name, header);
     });
