@@ -170,7 +170,7 @@ var validateValue = function (req, schema, path, val, location, callback) {
   }
 };
 var wrapEnd = function (req, res, next) {
-  var operation = req.swagger.operation;
+  const operation =  _.cloneDeep(req.swagger.operation);
   var originalEnd = res.end;
   var vPath = _.cloneDeep(req.swagger.operationPath);
   var swaggerVersion = req.swagger.swaggerVersion;
